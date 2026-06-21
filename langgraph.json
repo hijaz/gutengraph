@@ -1,0 +1,8 @@
+{
+  "python_version": "3.12",
+  "dependencies": ["."],
+  "graphs": {
+    "gutengraph": "src/gutengraph/agents/graph.py:app"
+  },
+  "env": ".env"
+}

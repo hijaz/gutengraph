@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gutengraph"
+version = "0.1.0"
+description = "Serverless Dual-Brain GraphRAG over 75,000 public domain books"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    # LangGraph / LangChain
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-ollama>=0.2.0",
+    "langsmith>=0.1.0",
+    # Vector store
+    "lancedb>=0.13.0",
+    "pyarrow>=17.0.0",
+    # Graph store
+    "kuzu>=0.7.0",
+    # API
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    # Data processing
+    "beautifulsoup4>=4.12.0",
+    "rdflib>=7.0.0",
+    "tiktoken>=0.8.0",
+    "httpx>=0.27.0",
+    # AWS
+    "boto3>=1.35.0",
+    # Config / utilities
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.9.0",
+    "typer>=0.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+]
+local-embed = [
+    "sentence-transformers>=3.0.0",
+    "einops>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
